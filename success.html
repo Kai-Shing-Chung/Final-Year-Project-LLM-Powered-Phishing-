@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Well Done — Phishing Identified!{% endblock %}
+
+{% block content %}
+<div class="card">
+
+    <!-- Success header -->
+    <div class="success-header">
+        <div class="icon-lg">&#9989;</div>
+        <div>
+            <h1>Excellent — Phishing Identified!</h1>
+            <p>You correctly recognised this as a simulated phishing email and
+               reported it. Here is a breakdown of the clues that gave it away.</p>
+        </div>
+    </div>
+
+    <!-- Clues breakdown -->
+    <h2 style="margin-bottom:.75rem;">&#128270;&nbsp; What gave it away?</h2>
+    <ul class="clue-list">
+        <li>
+            <span class="clue-icon">&#128270;</span>
+            <span>
+                <strong>Spoofed sender address</strong> — The email came from
+                <code style="background:#f1f5f9; padding:1px 5px; border-radius:3px;">{{ scenario.sender_email }}</code>,
+                which mimics a legitimate domain but contains subtle differences
+                (e.g., a number substituted for a letter).
+            </span>
+        </li>
+        <li>
+            <span class="clue-icon">&#9200;</span>
+            <span>
+                <strong>Artificial urgency</strong> — Phrases like "within 24 hours"
+                or "permanent suspension" are designed to panic the recipient into
+                acting without thinking.
+            </span>
+        </li>
+        <li>
+            <span class="clue-icon">&#128279;</span>
+            <span>
+                <strong>Suspicious hyperlink</strong> — The URL in the email body
+                does not match the official domain of the organisation it claims
+                to represent.
+            </span>
+        </li>
+        <li>
+            <span class="clue-icon">&#128100;</span>
+            <span>
+                <strong>Generic greeting</strong> — Legitimate services address
+                you by name. "Dear Valued Customer" is a strong indicator of a
+                mass phishing campaign.
+            </span>
+        </li>
+        <li>
+            <span class="clue-icon">&#128274;</span>
+            <span>
+                <strong>Unsolicited request for action</strong> — Legitimate
+                organisations will never ask you to verify your account or
+                re-enter credentials by clicking a link in an email.
+            </span>
+        </li>
+    </ul>
+
+    <div class="info-box" style="margin-top:1.5rem;">
+        <strong>&#127942; Keep it up!</strong><br>
+        Recognising phishing emails is one of the most effective defences against
+        cyber attacks. Always verify unexpected requests through official channels
+        before taking any action.
+    </div>
+
+    <div style="display:flex; gap:1rem; margin-top:1.5rem; flex-wrap:wrap;">
+        <a href="{{ url_for('reset') }}" class="btn btn-primary">
+            &#8635;&nbsp; Try Again
+        </a>
+        <a href="{{ url_for('index') }}" class="btn btn-outline">
+            &#8592;&nbsp; Back to Home
+        </a>
+    </div>
+
+</div>
+{% endblock %}

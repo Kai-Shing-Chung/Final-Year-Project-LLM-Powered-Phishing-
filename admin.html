@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Admin — Simulation Results{% endblock %}
+
+{% block content %}
+<div style="max-width:960px;margin:0 auto;padding:1rem;">
+
+    <h1 style="font-size:1.5rem;margin-bottom:0.25rem;">&#128202; Simulation Results Dashboard</h1>
+    <p style="color:#6b7280;margin-bottom:1.5rem;font-size:0.9rem;">
+        MSc Dissertation Data — PhishSim Research Study
+    </p>
+
+    <!-- Summary cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem;">
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:1rem;text-align:center;">
+            <div style="font-size:2rem;font-weight:700;color:#111827;">{{ total }}</div>
+            <div style="font-size:0.85rem;color:#6b7280;">Total Participants</div>
+        </div>
+        <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:1rem;text-align:center;">
+            <div style="font-size:2rem;font-weight:700;color:#dc2626;">{{ clicked }}</div>
+            <div style="font-size:0.85rem;color:#6b7280;">Clicked the Link</div>
+        </div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:1rem;text-align:center;">
+            <div style="font-size:2rem;font-weight:700;color:#16a34a;">{{ reported }}</div>
+            <div style="font-size:0.85rem;color:#6b7280;">Reported as Phishing</div>
+        </div>
+        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:1rem;text-align:center;">
+            <div style="font-size:2rem;font-weight:700;color:#2563eb;">{{ click_rate }}%</div>
+            <div style="font-size:0.85rem;color:#6b7280;">Click-Through Rate</div>
+        </div>
+    </div>
+
+    <!-- Results table -->
+    {% if results %}
+    <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+            <thead>
+                <tr style="background:#f3f4f6;text-align:left;">
+                    <th style="padding:0.6rem 0.75rem;border-bottom:2px solid #e5e7eb;">#</th>
+                    <th style="padding:0.6rem 0.75rem;border-bottom:2px solid #e5e7eb;">Timestamp</th>
+                    <th style="padding:0.6rem 0.75rem;border-bottom:2px solid #e5e7eb;">Session ID</th>
+                    <th style="padding:0.6rem 0.75rem;border-bottom:2px solid #e5e7eb;">Scenario</th>
+                    <th style="padding:0.6rem 0.75rem;border-bottom:2px solid #e5e7eb;">Outcome</th>
+                    <th style="padding:0.6rem 0.75rem;border-bottom:2px solid #e5e7eb;">Response Time</th>
+                    <th style="padding:0.6rem 0.75rem;border-bottom:2px solid #e5e7eb;">LLM Feedback Generated</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                <tr style="border-bottom:1px solid #f3f4f6;">
+                    <td style="padding:0.6rem 0.75rem;color:#9ca3af;">{{ row.id }}</td>
+                    <td style="padding:0.6rem 0.75rem;white-space:nowrap;">{{ row.timestamp }}</td>
+                    <td style="padding:0.6rem 0.75rem;font-family:monospace;font-size:0.75rem;color:#6b7280;">
+                        {{ row.session_id[:8] }}…
+                    </td>
+                    <td style="padding:0.6rem 0.75rem;">{{ row.email_scenario_id }}</td>
+                    <td style="padding:0.6rem 0.75rem;">
+                        {% if row.outcome == "clicked_link" %}
+                            <span style="background:#fef2f2;color:#dc2626;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.8rem;">
+                                &#128308; Clicked Link
+                            </span>
+                        {% else %}
+                            <span style="background:#f0fdf4;color:#16a34a;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.8rem;">
+                                &#9989; Reported
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td style="padding:0.6rem 0.75rem;">
+                        {% if row.response_time_ms %}
+                            {{ (row.response_time_ms / 1000) | round(1) }}s
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td style="padding:0.6rem 0.75rem;max-width:300px;">
+                        {% if row.llm_feedback_generated %}
+                            <details>
+                                <summary style="cursor:pointer;color:#2563eb;font-size:0.8rem;">View feedback</summary>
+                                <pre style="white-space:pre-wrap;font-size:0.75rem;margin-top:0.5rem;color:#374151;">{{ row.llm_feedback_generated }}</pre>
+                            </details>
+                        {% else %}
+                            <span style="color:#9ca3af;">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:3rem;color:#9ca3af;">
+        <p>No results recorded yet. Run the simulation to collect data.</p>
+        <a href="/" style="color:#2563eb;">&#8592; Go to simulation</a>
+    </div>
+    {% endif %}
+
+    <p style="margin-top:1.5rem;font-size:0.8rem;color:#9ca3af;">
+        &#9888;&#65039; Note: On Render's free tier the database resets on each deploy.
+        Export this data regularly or upgrade to a Render Disk for persistence.
+    </p>
+</div>
+{% endblock %}

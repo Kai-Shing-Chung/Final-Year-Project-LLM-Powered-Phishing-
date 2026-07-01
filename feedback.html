@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Feedback — You Clicked the Link{% endblock %}
+
+{% block content %}
+<div class="card">
+
+    <!-- Alert header -->
+    <div class="feedback-header">
+        <div class="icon-lg">&#9888;&#65039;</div>
+        <div>
+            <h1>You clicked the link!</h1>
+            <p>This was a simulated phishing email. In a real attack, your credentials
+               or device could have been compromised. Read the AI-generated analysis
+               below to understand what you missed.</p>
+        </div>
+    </div>
+
+    <!-- LLM-generated red flags -->
+    <div class="red-flags-section">
+        <h2>&#129302;&nbsp; AI-Generated Red Flags</h2>
+        <p style="margin-bottom:1rem; font-size:.875rem; color:#6b7280;">
+            The following warning signs were present in the email you just viewed.
+            Each one is a common technique used by real-world attackers.
+        </p>
+
+        {% if feedback_lines %}
+            {% for line in feedback_lines %}
+                {% if line %}
+                {% set parts = line.split(':', 1) %}
+                <div class="red-flag-item">
+                    <span class="flag-icon">&#128308;</span>
+                    <span>
+                        {% if parts|length > 1 %}
+                            <strong>{{ parts[0].strip() }}:</strong> {{ parts[1].strip() }}
+                        {% else %}
+                            {{ line }}
+                        {% endif %}
+                    </span>
+                </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <div class="red-flag-item">
+                <span class="flag-icon">&#128308;</span>
+                <span>Feedback could not be generated at this time. Please try again.</span>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- What to do next -->
+    <div class="info-box" style="margin-top:1.5rem;">
+        <strong>&#128161; What should you do if this were real?</strong><br>
+        Do not enter any credentials on the linked page. Close the tab immediately,
+        report the email to your IT/security team, and change your password if you
+        entered any information.
+    </div>
+
+    <div style="display:flex; gap:1rem; margin-top:1.5rem; flex-wrap:wrap;">
+        <a href="{{ url_for('reset') }}" class="btn btn-primary">
+            &#8635;&nbsp; Try Again
+        </a>
+        <a href="{{ url_for('index') }}" class="btn btn-outline">
+            &#8592;&nbsp; Back to Home
+        </a>
+    </div>
+
+</div>
+{% endblock %}

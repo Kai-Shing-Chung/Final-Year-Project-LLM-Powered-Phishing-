@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Welcome — Phishing Awareness Simulation{% endblock %}
+
+{% block content %}
+<div class="card">
+
+    <div class="landing-hero">
+        <div class="icon">&#127919;</div>
+        <h1>Phishing Awareness Simulation</h1>
+        <p class="text-muted">MSc Cyber Security Dissertation Research Study</p>
+    </div>
+
+    <div class="info-box">
+        <strong>About this study</strong><br>
+        This is an academic research project investigating whether instant, AI-generated
+        explanations improve a user's ability to recognise phishing emails in the future.
+        You will be shown a simulated (fake) phishing email and asked to respond to it
+        as you normally would. Your interaction is recorded anonymously — no personal
+        data or identifying information is collected.
+    </div>
+
+    <h2>How it works</h2>
+    <p style="margin-bottom:1rem;">
+        You will be presented with a realistic-looking email. You have two choices:
+    </p>
+    <ul style="padding-left:1.25rem; line-height:2; font-size:.9rem; color:#374151;">
+        <li><strong>Click a link</strong> inside the email — as you might normally do.</li>
+        <li><strong>Report the email as phishing</strong> — if you suspect it is malicious.</li>
+    </ul>
+    <p style="margin-top:1rem;">
+        Depending on your choice, you will receive either personalised AI-generated
+        feedback explaining what you missed, or confirmation that you correctly
+        identified the threat.
+    </p>
+
+    <div class="consent-block">
+        <label>
+            <input type="checkbox" id="consent-checkbox">
+            <span>
+                I understand this is a simulated exercise for academic research. I consent
+                to my anonymous interaction data (click outcome and response time) being
+                recorded and used in this dissertation study.
+            </span>
+        </label>
+    </div>
+
+    <div style="text-align:center;">
+        <a id="start-btn" href="{{ url_for('simulation') }}" class="btn btn-primary" style="font-size:1rem; padding:.75rem 2rem;">
+            &#9654;&nbsp; Start Simulation
+        </a>
+    </div>
+
+</div>
+{% endblock %}
